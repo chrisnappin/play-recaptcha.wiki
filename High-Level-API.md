@@ -15,6 +15,9 @@ The useful `%%` syntax means SBT will select the appropriate binary for your Sca
 play-recaptcha module version number to use - since SBT uses ivy the version number can be alternatively be an 
 expression such as `1.+`. 
 
+(see [build.sbt](https://github.com/chrisnappin/play-recaptcha-example/blob/master/build.sbt) for a complete example)
+
+
 ##Configuration
 The following configuration settings must be added to your *application.conf* file:
 
@@ -25,6 +28,8 @@ Optionally, you can also have the following extra configuration settings:
 
 * `recpatch.requestTimeout` - the timeout duration to use when contacting Google reCAPTCHA. The default is **10 seconds**
 * `recpatch.theme` - the reCAPTCHA widget theme to use (see [Google reCAPTCHA standard theme names](https://developers.google.com/recaptcha/docs/customization) for a list of possible values, and what they look like. The default is **red**
+
+(see [application.conf](https://github.com/chrisnappin/play-recaptcha-example/blob/master/conf/application.conf) for a complete example)
 
 
 ##View Template Code Changes
@@ -41,13 +46,15 @@ In your view template, you need to include a `recaptchaField` view helper tag wi
     }
     
     ..html footer..
-    
 
 The complete list of `recaptchaField` parameters is as follows (I recommend referencing these by name):
 * ``form: Form[_]`` - the Play Form
 * ``fieldName: String`` - the name of the field
 * ``tabindex: Option[Int]`` - the HTML tabindex, default is ``None``
 * ``isRequired: Boolean`` - whether to show the Play ``constraint.required`` message, default is ``false`` (note that the recaptcha field is always processed as if having a **required** form validation constraint)
+
+(see [form.scala.html](https://github.com/chrisnappin/play-recaptcha-example/blob/master/app/views/form.scala.html) for a complete example)
+
 
 ##Messages
 If defined, the following message keys will be used:
@@ -59,6 +66,9 @@ If defined, the following message keys will be used:
   * default message is ``Unable to contact Recaptcha``
 * ``error.apiError`` - shown if reCAPTCHA returns a response that the play-recaptcha module doesn't understand (e.g. Google have changed its functionality)
   * default message is ``Invalid response from Recaptcha``
+
+(see [messages](https://github.com/chrisnappin/play-recaptcha-example/blob/master/conf/messages) for a complete example)
+
 
 ##Controller Code Changes
 Within your controller, you simply instantiate a verifier:
@@ -87,6 +97,9 @@ Then in your form action, use the verifier's ``bindFromRequestAndVerify`` method
             )
         }    
     }
+
+(see [ExampleForm.scala](https://github.com/chrisnappin/play-recaptcha-example/blob/master/app/controllers/ExampleForm.scala) for a complete example)
+
 
 ##Troubleshooting
 The play-recaptcha module checks the application configuration upon startup, and if it finds some fatal problems it will refuse to startup. If this happens you should see a message like the following in your application logs:
