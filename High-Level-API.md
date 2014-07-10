@@ -67,28 +67,21 @@ Within your controller, you simply instantiate a verifier:
     
     val verifier = new RecaptchaVerifier()
 
-Then in your form action, use the verifier's ``bindFromRequestAndVerify`` method much as you would a form's ``bindFromRequest`` method, except it returns a ``Future`` that will eventually return a ``Form`` instance.  Your form action can use this to return an asynchronous response, allowing the Play Framework to process further requests on the current thread, and reactively process the reCAPTCHA response once it is received. The ``map`` and ``fold`` methods are a great way of structuring this code, here is a simple example:
+Then in your form action, use the verifier's ``bindFromRequestAndVerify`` method much as you would a form's ``bindFromRequest`` method, except it returns a ``Future[Form[T]]`` instead of a ``Form[T]`` instance.  Your form action can use this to return an asynchronous response, allowing the Play Framework to process further requests on the current thread, and reactively process the reCAPTCHA response once it is received. The ``map`` and ``fold`` methods are a great way of structuring this code, here is a simple example:
 
     def submitForm = Action.async { implicit request =>
         implicit val context = scala.concurrent.ExecutionContext.Implicits.global
     
-        verifier.bindFromRequestAndVerify(userForm).map { form =>
-            form.fold(
-                // validation or captcha test failed    
+        verifier.bindFromRequestAndVerify(myForm).map { form =>
+            form.fold(   
 	            errors => {
-	                // re-renders the form, with validation error messages etc
-	                logger.info("form validation or captcha test failed")
-	            	BadRequest(views.html.form(errors))
+	                // form validation or captcha test failed
+                        // so do something like redisplay the current form
 	            },
 	            
 	            success => {
-	                logger.info("User is " + success)
-	                
-	                // only store simple message in flash
-	                val saveMessage = "User " + success.username + " has been registered" 
-	                
-	                // use POST-Redirect-GET to avoid repeated form submissions on browser refresh
-	                Redirect(routes.ExampleForm.result).flashing("save.message" -> saveMessage)
+	                // form validation and captcha passed
+                        // so do some processing then maybe redirect to a success screen
 	            }
             )
         }    
