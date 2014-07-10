@@ -67,22 +67,23 @@ Within your controller, you simply instantiate a verifier:
     
     val verifier = new RecaptchaVerifier()
 
+Since the play-recaptcha module uses futures, we also need to have an execution context in scope, e.g.:
+
+    implicit val context = scala.concurrent.ExecutionContext.Implicits.global
+
 Then in your form action, use the verifier's ``bindFromRequestAndVerify`` method much as you would a form's ``bindFromRequest`` method, except it returns a ``Future[Form[T]]`` instead of a ``Form[T]`` instance.  Your form action can use this to return an asynchronous response, allowing the Play Framework to process further requests on the current thread, and reactively process the reCAPTCHA response once it is received. The ``map`` and ``fold`` methods are a great way of structuring this code, here is a simple example:
 
     def submitForm = Action.async { implicit request =>
-        implicit val context = scala.concurrent.ExecutionContext.Implicits.global
-    
         verifier.bindFromRequestAndVerify(myForm).map { form =>
             form.fold(   
-	            errors => {
-	                // form validation or captcha test failed
-                        // so do something like redisplay the current form
-	            },
-	            
-	            success => {
-	                // form validation and captcha passed
-                        // so do some processing then maybe redirect to a success screen
-	            }
+	        errors => {
+	            // form validation or captcha test failed
+                    // so do something like redisplay the current form
+	        },  
+	        success => {
+	            // form validation and captcha passed
+                    // so do some processing then maybe redirect to a success screen
+	        }
             )
         }    
     }
