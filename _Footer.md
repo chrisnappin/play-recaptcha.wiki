@@ -1,7 +1,3 @@
-
-***
-
-
 ###License
 
 The Play reCAPTCHA Module is copyright Chris Nappin, and is released under the 
