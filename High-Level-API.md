@@ -28,6 +28,22 @@ Optionally, you can also have the following extra configuration settings:
 
 
 ##View Template Code Changes
+In your view template, you need to include a `recaptchaField` view helper tag within a `form` tag. Here is a very simple example:
+
+    @(userForm: Form[MyModelObject])
+    
+    ..html header..
+    
+    @helper.form(action = routes.ExampleForm.submitForm()) {
+        @helper.inputText(userForm("field1"))
+        @helper.inputText(userForm("field2"))
+        @recaptcha.recaptchaField(form = userForm, fieldName = "captcha")
+    }
+    
+    ..html footer..
+    
+
+The complete list of `recaptchaField` parameters is as follows:
 **TODO**
 
 ##Messages
