@@ -104,7 +104,8 @@ Then in your form action, use the verifier's ``bindFromRequestAndVerify`` method
 ##Troubleshooting
 The play-recaptcha module checks the application configuration upon startup, and if it finds some fatal problems it will refuse to startup. If this happens you should see a message like the following in your application logs:
 
-**put example here**
+    15:26:24.501 ERROR com.nappin.play.recaptcha.RecaptchaPlugin recaptcha.privateKey not found in application configuration
+    15:26:24.508 ERROR com.nappin.play.recaptcha.RecaptchaPlugin Mandatory configuration missing, so recaptcha module will be disabled. Please check the module documentation and add the missing items to your application.conf file.
 
 The play-recaptcha module uses the Play logging mechanism to log any errors it encounters. To see more details, you can explicitly set the log level for the `com.nappin.play.recaptcha` package as follows:
 * **info** - Logs details of captcha challenges and responses, as a brief summary for each call
