@@ -3,9 +3,9 @@ with [Google reCAPTCHA](http://www.google.com/recaptcha) in a reactive (non-bloc
 
 ## Latest Release
 
-|Module Revision | Play Version | Scala Versions|
-|----------------|--------------|---------------|
-|TBC             |2.3.0         |2.10.4, 2.11.1 |
+|Module Revision | Play Version | Scala Versions |
+|----------------|--------------|----------------|
+|:TBC           :|:2.3.0       :|:2.10.4, 2.11.1:|
 
 ##Module Dependency
 The play-recaptcha module is distributed using Maven Central so it can be easily added as a library dependency in your Play Application's SBT build scripts, as follows:
