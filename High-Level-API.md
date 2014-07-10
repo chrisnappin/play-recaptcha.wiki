@@ -44,10 +44,10 @@ In your view template, you need to include a `recaptchaField` view helper tag wi
     
 
 The complete list of `recaptchaField` parameters is as follows (I recommend referencing these by name):
-* ``form`` (``Form[_]``) - the Play Form
-* ``fieldName`` (``String``) - the name of the field
-* ``tabindex`` (``Option[Int]``) - the HTML tabindex, default is ``None``
-* ``isRequired`` (``Boolean``) - whether to show the Play ``constraint.required`` message, default is ``false``
+* ``form: Form[_]`` - the Play Form
+* ``fieldName: String`` - the name of the field
+* ``tabindex: Option[Int]`` - the HTML tabindex, default is ``None``
+* ``isRequired: Boolean`` - whether to show the Play ``constraint.required`` message, default is ``false`` (note that the recaptcha field is always processed as if having a **required** form validation constraint)
 
 ##Messages
 **TODO**
