@@ -3,12 +3,16 @@ with [Google reCAPTCHA](http://www.google.com/recaptcha) in a reactive (non-bloc
 
 ## Latest Release
 
-|GroupId   | Artifact     | Revision | Supported Play Version | Supported Scala Versions|
-|----------|--------------|----------|------------------------|-------------------------|
-|com.nappin|play-recaptcha|TBC       |2.3.0                   |2.10.4, 2.11.1           |
+|Play reCAPTCHA Module Revision | Supported Play Version | Supported Scala Versions|
+|-------------------------------|------------------------|-------------------------|
+|TBC                            |2.3.0                   |2.10.4, 2.11.1           |
 
 ##How to use
-The play-recaptcha module is distributed using Maven Central so it can be easily added as a library dependency in your Play Application's SBT build scripts.
+The play-recaptcha module is distributed using Maven Central so it can be easily added as a library dependency in your Play Application's SBT build scripts, as follows:
+
+'''
+"com.nappin" %% "play-recaptcha" % "TBC"
+'''
 
 Please see this [example application](http://www.github.com/chrisnappin/play-recaptcha-example) for details of
 how to use this module in your own Scala Play 2.x web applications. You can download this code and run it in Play, or you can follow the instructions below to add this module to an existing web application.
