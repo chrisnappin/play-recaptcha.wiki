@@ -32,7 +32,7 @@ Optionally, you can also have the following extra configuration settings:
 (see [application.conf](https://github.com/chrisnappin/play-recaptcha-example/blob/master/conf/application.conf) for a complete example)
 
 
-##View Template Code Changes
+##View Template
 In your view template, you need to include a `recaptchaField` view helper tag within a `form` tag. Here is a very simple example:
 
     @(userForm: Form[MyModelObject])
@@ -70,7 +70,7 @@ If defined, the following message keys will be used:
 (see [messages](https://github.com/chrisnappin/play-recaptcha-example/blob/master/conf/messages) for a complete example)
 
 
-##Controller Code Changes
+##Controller
 Within your controller, you simply instantiate a verifier:
 
     import com.nappin.play.recaptcha.RecaptchaVerifier
