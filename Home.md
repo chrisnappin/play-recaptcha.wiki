@@ -18,13 +18,3 @@ The [play-recaptcha](https://github.com/chrisnappin/play-recaptcha) module comes
 
 Unless you are using a non-standard approach in your Play 2 Scala applications, the High Level API is the one to use - 
 it is much simpler and requires much less code.
-
-License
--------
-
-The Play reCAPTCHA Module is copyright Chris Nappin, and is released under the 
-[Apache 2 License](http://www.apache.org/licenses/LICENSE-2.0).
-
-Trademarks
-----------
-Google and possibly reCAPTCHA are trademarks of Google Inc.
