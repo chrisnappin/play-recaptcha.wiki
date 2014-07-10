@@ -53,9 +53,12 @@ The complete list of `recaptchaField` parameters is as follows (I recommend refe
 If defined, the following message keys will be used:
 * ``fieldName`` (as defined by the parameter to ``recaptchaField`` tag) - the field label
 * ``error.required`` - shown if no text entered into the captcha field
-* ``error.captchaIncorrect`` - shown if captcha was incorrect, default message is ``Incorrect, please try again``
-* ``error.recaptchaNotReachable`` - shown if there is an error contacting the reCAPTCHA API (e.g. Network timeout), default message is ``Unable to contact Recaptcha``
-* ``error.apiError`` - shown if reCAPTCHA returns a response that the play-recaptcha module doesn't understand (e.g. Google have changed its functionality), default message is ``Invalid response from Recaptcha``
+* ``error.captchaIncorrect`` - shown if captcha was incorrect
+** default message is ``Incorrect, please try again``
+* ``error.recaptchaNotReachable`` - shown if there is an error contacting the reCAPTCHA API (e.g. Network timeout)
+** default message is ``Unable to contact Recaptcha``
+* ``error.apiError`` - shown if reCAPTCHA returns a response that the play-recaptcha module doesn't understand (e.g. Google have changed its functionality)
+** default message is ``Invalid response from Recaptcha``
 
 ##Controller Code Changes
 **TODO**
