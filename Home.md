@@ -10,9 +10,7 @@ with [Google reCAPTCHA](http://www.google.com/recaptcha) in a reactive (non-bloc
 ##How to use
 The play-recaptcha module is distributed using Maven Central so it can be easily added as a library dependency in your Play Application's SBT build scripts, as follows:
 
-'''
-"com.nappin" %% "play-recaptcha" % "TBC"
-'''
+    "com.nappin" %% "play-recaptcha" % "TBC"
 
 Please see this [example application](http://www.github.com/chrisnappin/play-recaptcha-example) for details of
 how to use this module in your own Scala Play 2.x web applications. You can download this code and run it in Play, or you can follow the instructions below to add this module to an existing web application.
