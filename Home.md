@@ -13,8 +13,8 @@ how to use this module in your own Scala Play 2.x web applications. You can down
 Adding play-recaptcha to an existing application
 ------------------------------------------------
 The [play-recaptcha](https://github.com/chrisnappin/play-recaptcha) module comes with two APIs:
-* [High Level API](high-level-api.md) - that integrates with Play's Form APIs
-* [Low Level API](low-level-api.md) - that has no such dependency
+* [High Level API](high-level-api) - that integrates with Play's Form APIs
+* [Low Level API](low-level-api) - that has no such dependency
 
 Unless you are using a non-standard approach in your Play 2 Scala applications, the High Level API is the one to use - 
 it is much simpler and requires much less code.
