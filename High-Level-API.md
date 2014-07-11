@@ -80,7 +80,18 @@ Since the play-recaptcha module uses futures, we also need to have an execution 
 
     implicit val context = scala.concurrent.ExecutionContext.Implicits.global
 
-Then in your form action, use the verifier's ``bindFromRequestAndVerify`` method much as you would a form's ``bindFromRequest`` method, except it returns a ``Future[Form[T]]`` instead of a ``Form[T]`` instance.  Your form action can use this to return an asynchronous response, allowing the Play Framework to process further requests on the current thread, and reactively process the reCAPTCHA response once it is received. The ``map`` and ``fold`` methods are a great way of structuring this code, here is a simple example:
+Then in your form action, use the verifier's ``bindFromRequestAndVerify`` method much as you would a form's ``bindFromRequest`` method, except it returns a ``Future[Form[T]]`` instead of a ``Form[T]`` instance.  Your form action can use this to return an asynchronous response, allowing the Play Framework to process further requests on the current thread, and reactively process the reCAPTCHA response once it is received. 
+
+The ``bindFromRequestAndVerify`` method does the following:
+1 Binds the form data from the request, applying any form validation you have defined
+  a If this fails you are returned a form with errors
+1 Also reads the captcha field data from the request, checking the user has entered something
+  a If this fails you are returned a form with errors, plus any errors from step 1
+1 If all is ok, the the reCAPTCHA API is invoked reactively, to verify the user's captcha response
+  a If this fails you are returned a form with errors (e.g. captcha was invalid, or an API error)
+1 If all is ok you are returned a populated form with no errors
+
+The ``map`` and ``fold`` methods are a great way of structuring this code, here is a simple example:
 
     def submitForm = Action.async { implicit request =>
         verifier.bindFromRequestAndVerify(myForm).map { form =>
