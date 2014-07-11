@@ -84,9 +84,11 @@ Then in your form action, use the verifier's ``bindFromRequestAndVerify`` method
 
 The ``bindFromRequestAndVerify`` method has the following parameters:
 
-* ``form: Form[T]`` - the form to use
-
-(it also has an implicit ``request: Request[AnyRequest]`` parameter, like the ``Form.bindFromRequest`` method does, and an implicit ``context: ExecutionContext`` parameter as defined above)
+* explicit parameters:
+  * ``form: Form[T]`` - the form to use
+* implicit parameters:
+  * ``request: Request[AnyRequest]`` - the current request
+  * ``context: ExecutionContext`` - used for future execution
 
 The ``bindFromRequestAndVerify`` method does the following:
 
