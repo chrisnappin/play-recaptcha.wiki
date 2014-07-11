@@ -82,6 +82,12 @@ Since the play-recaptcha module uses futures, we also need to have an execution 
 
 Then in your form action, use the verifier's ``bindFromRequestAndVerify`` method much as you would a form's ``bindFromRequest`` method, except it returns a ``Future[Form[T]]`` instead of a ``Form[T]`` instance.  Your form action can use this to return an asynchronous response, allowing the Play Framework to process further requests on the current thread, and reactively process the reCAPTCHA response once it is received. 
 
+The ``bindFromRequestAndVerify`` method has the following parameters:
+
+* ``form: Form[T]`` - the form to use
+
+(it also has an implicit ``request: Request[AnyRequest]`` parameter, like the ``Form.bindFromRequest`` method does, and an implicit ``context: ExecutionContext`` parameter as defined above)
+
 The ``bindFromRequestAndVerify`` method does the following:
 
 1. Binds the form data from the request, applying any form validation you have defined. Also reads the captcha field data from the request, checking the user has entered something
@@ -93,11 +99,13 @@ The ``bindFromRequestAndVerify`` method does the following:
 
 Note that reCAPTCHA isn't invoked if your own form validation fails, or the user doesn't enter a captcha response (so nothing to verify).
 
-This method can also throw ``IllegalStateException`` if it encounters odd situations like the play-recaptcha module isn't enabled (e.g. because of missing mandatory configuration), or no captcha field present on the form that POST-ed the response. You shouldn't need to explicitly catch this exception, as these are fatal errors you should only get in early development.
+This method can also throw ``IllegalStateException`` if it encounters odd situations like the play-recaptcha module isn't enabled (e.g. because of missing mandatory configuration), or no captcha field present on the form that POST-ed the response. You shouldn't need to explicitly catch this exception, as these are fatal errors you should only get if you've made a development error (you test your application thoroughly, right?).
 
 The ``map`` and ``fold`` methods are a great way of handling the ``Future`` and ``Form`` errors, so here is a simple example:
 
     def submitForm = Action.async { implicit request =>
+        implicit val context = scala.concurrent.ExecutionContext.Implicits.global
+        
         verifier.bindFromRequestAndVerify(myForm).map { form =>
             form.fold(   
                 errors => {
