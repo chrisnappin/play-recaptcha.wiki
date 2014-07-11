@@ -6,7 +6,7 @@ In your view template, you need to include a ``recaptcha.recaptchaWidget`` view 
 * ``error: Option[String]`` - the reCAPTCHA error code, default is ``None``
 * ``tabindex: Option[Int]`` - the HTML tabindex, default is None
 
-The error code is passed to the reCAPTCHA API to render the widget, although I've never seen this produce anything visual to help the end user. No messages are used by the ''recaptcha.recaptchaWidget``, you will need to handle this yourself.
+The error code is passed to the reCAPTCHA API to render the widget, although I've never seen this produce anything visual to help the end user. No messages (labels, error messages etc) are used by the ``recaptcha.recaptchaWidget``, you will need to handle this yourself along with the rest of the HTML for your form field.
 
 ##Controller
 Within your controller, you simply instantiate a verifier:
