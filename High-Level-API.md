@@ -57,7 +57,7 @@ The complete list of `recaptchaField` parameters is as follows (I recommend refe
 
 ##Messages
 If defined, the following message keys will be used:
-* *fieldName* (as defined by the parameter to ``recaptchaField`` tag) - the field label
+* *``fieldName``* (as defined by the parameter to ``recaptchaField`` tag) - the field label
 * ``error.required`` - shown if no text entered into the captcha field
 * ``error.captchaIncorrect`` - shown if captcha was incorrect
   * default message is ``Incorrect, please try again``
