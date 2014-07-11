@@ -100,14 +100,14 @@ The ``map`` and ``fold`` methods are a great way of handling the ``Future`` and 
     def submitForm = Action.async { implicit request =>
         verifier.bindFromRequestAndVerify(myForm).map { form =>
             form.fold(   
-	        errors => {
-	            // form validation or captcha test failed
+                errors => {
+                    // form validation or captcha test failed
                     // so do something like redisplay the current form
-	        },  
-	        success => {
-	            // form validation and captcha passed
+                },  
+                success => {
+                    // form validation and captcha passed
                     // so do some processing then maybe redirect to a success screen
-	        }
+                }
             )
         }    
     }
