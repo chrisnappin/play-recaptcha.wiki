@@ -83,15 +83,19 @@ Since the play-recaptcha module uses futures, we also need to have an execution 
 Then in your form action, use the verifier's ``bindFromRequestAndVerify`` method much as you would a form's ``bindFromRequest`` method, except it returns a ``Future[Form[T]]`` instead of a ``Form[T]`` instance.  Your form action can use this to return an asynchronous response, allowing the Play Framework to process further requests on the current thread, and reactively process the reCAPTCHA response once it is received. 
 
 The ``bindFromRequestAndVerify`` method does the following:
-1. Binds the form data from the request, applying any form validation you have defined
-  * If this fails you are returned a form with errors
-1. Also reads the captcha field data from the request, checking the user has entered something
-  * If this fails you are returned a form with errors, plus any errors from step 1
-1. If all is ok, the the reCAPTCHA API is invoked reactively, to verify the user's captcha response
-  * If this fails you are returned a form with errors (e.g. captcha was invalid, or an API error)
-1. If all is ok you are returned a populated form with no errors
 
-The ``map`` and ``fold`` methods are a great way of structuring this code, here is a simple example:
+1. Binds the form data from the request, applying any form validation you have defined. Also reads the captcha field data from the request, checking the user has entered something
+  1. If this fails you are returned a form with errors
+1. If all is ok, the the reCAPTCHA API is invoked reactively to verify the user's captcha response, and a future is returned
+1. When the reCAPTCHA API responds, the result is processed
+  1. If this fails you are returned a form with errors (e.g. captcha was invalid, or an API error)
+  1. If all is ok you are returned a populated form with no errors
+
+Note that reCAPTCHA isn't invoked if your own form validation fails, or the user doesn't enter a captcha response (so nothing to verify).
+
+This method can also throw ``IllegalStateException`` if it encounters odd situations like the play-recaptcha module isn't enabled (e.g. because of missing mandatory configuration), or no captcha field present on the form that POST-ed the response. You shouldn't need to explicitly catch this exception, as these are fatal errors you should only get in early development.
+
+The ``map`` and ``fold`` methods are a great way of handling the ``Future`` and ``Form`` errors, so here is a simple example:
 
     def submitForm = Action.async { implicit request =>
         verifier.bindFromRequestAndVerify(myForm).map { form =>
