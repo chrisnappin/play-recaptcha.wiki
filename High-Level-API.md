@@ -85,11 +85,11 @@ Then in your form action, use the verifier's ``bindFromRequestAndVerify`` method
 The ``bindFromRequestAndVerify`` method does the following:
 
 1. Binds the form data from the request, applying any form validation you have defined. Also reads the captcha field data from the request, checking the user has entered something
-  1. If this fails you are returned a form with errors
-1. If all is ok, the the reCAPTCHA API is invoked reactively to verify the user's captcha response, and a future is returned
-1. When the reCAPTCHA API responds, the result is processed
-  1. If this fails you are returned a form with errors (e.g. captcha was invalid, or an API error)
-  1. If all is ok you are returned a populated form with no errors
+  1. If this fails you are returned a ``Future`` containing a ``Form`` with errors
+1. If all is ok, the the reCAPTCHA API is invoked reactively to verify the user's captcha response, and a ``Future`` is returned back to your code
+1. When the reCAPTCHA API responds, the result is asynchronously processed
+  1. If this fails the ``Future`` is populated with a ``Form`` with errors (e.g. captcha was invalid, timeout, or an API error)
+  1. If all is ok the ``Future`` is populated with a ``Form`` with no errors
 
 Note that reCAPTCHA isn't invoked if your own form validation fails, or the user doesn't enter a captcha response (so nothing to verify).
 
