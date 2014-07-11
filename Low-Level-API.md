@@ -1,10 +1,12 @@
-The play-recaptcha Low Level API operates the same as the High level API, but differs as detailed below. To understand this better I recommend reading the [Google reCAPTCHA developer docs](https://developers.google.com/recaptcha/docs/display).
+The play-recaptcha Low Level API has the same pre-requisites, requirements and configuration as the High level API, but differs as detailed below. To understand this better I recommend reading the [Google reCAPTCHA developer docs](https://developers.google.com/recaptcha/docs/display).
 
 ##View Template
-In your view template, you need to include a ``recaptchaWidget`` view helper tag, which has the following parameters (I recommend referencing these by name):
+In your view template, you need to include a ``recaptcha.recaptchaWidget`` view helper tag, which has the following parameters (I recommend referencing these by name):
 
 * ``error: Option[String]`` - the reCAPTCHA error code, default is ``None``
 * ``tabindex: Option[Int]`` - the HTML tabindex, default is None
+
+The error code is passed to the reCAPTCHA API to render the widget, although I've never seen this produce anything visual to help the end user. No messages are used by the ''recaptcha.recaptchaWidget``, you will need to handle this yourself.
 
 ##Controller
 Within your controller, you simply instantiate a verifier:
@@ -25,7 +27,15 @@ Then to check whether a captcha response is valid, use the verifier's ``verify``
 
 (it also has an implicit ``context: ExecutionContext`` parameter as defined above)
 
-This method returns a ``Future[Either[Error, Success]]``, where:
+The ``verify`` method does the following:
 
-* ``Error`` - signifies a reCAPTCHA error, has a ``code`` property which can be the result from reCAPTCHA itself or one of the internal constants defined in ``RecaptchaErrorCode``
-* ``Success`` - signifies the captcha response was correct
+1. The reCAPTCHA API is invoked reactively to verify the user's captcha response, and a ``Future`` is returned back to your code
+1. When the reCAPTCHA API responds, the result is asynchronously processed
+  1. If this fails the ``Future`` is populated with an ``Error`` (e.g. captcha was invalid, timeout, or an API error)
+  1. If all is ok the ``Future`` is populated with a ``Success``
+
+Note that it doesn't check whether the ``response`` parameter is empty, it calls reCAPTCHA regardless.
+
+This method can also throw IllegalStateException if it encounters odd situations like the play-recaptcha module isn't enabled (e.g. because of missing mandatory configuration). You shouldn't need to explicitly catch this exception, as these are fatal errors you should only get in early development.
+
+An ``Error`` result has a ``code`` property, which can be the result from reCAPTCHA itself or one of the internal constants defined in ``RecaptchaErrorCode`` (e.g. ``apiError``).
