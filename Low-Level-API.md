@@ -21,11 +21,12 @@ Since the play-recaptcha module uses futures, we also need to have an execution 
 
 Then to check whether a captcha response is valid, use the verifier's ``verify`` method. This has the following parameters:
 
-* ``challenge: String`` - The recaptcha challenge
-* ``response: String`` - The recaptcha response, to verify
-* ``remoteIp: String`` - The IP address of the end user
-
-(it also has an implicit ``context: ExecutionContext`` parameter as defined above)
+* explicit parameters:
+  * ``challenge: String`` - The recaptcha challenge
+  * ``response: String`` - The recaptcha response, to verify
+  * ``remoteIp: String`` - The IP address of the end user
+* implicit parameters:
+  * ``context: ExecutionContext`` - used for future execution
 
 The ``verify`` method does the following:
 
@@ -36,6 +37,22 @@ The ``verify`` method does the following:
 
 Note that it doesn't check whether the ``response`` parameter is empty, it calls reCAPTCHA regardless.
 
+The ``verify`` method returns a ``Future[Either[Error, Success]]``
+
 This method can also throw ``IllegalStateException`` if it encounters odd situations like the play-recaptcha module isn't enabled (e.g. because of missing mandatory configuration). You shouldn't need to explicitly catch this exception, as this is a fatal error you should only get if you've made a development error (you test your application thoroughly, right?).
 
 An ``Error`` result has a ``code`` property you will need to inspect, which can be the result from reCAPTCHA itself (see [Google reCAPTCHA Error Code Reference](https://developers.google.com/recaptcha/docs/verify)) or one of the internal constants defined in ``RecaptchaErrorCode`` (e.g. ``apiError``).
+
+The ``map`` and ``fold`` methods area great way of handling the ``Future`` and ``Either``, so here is a simple example:
+
+    verifier.verify(challenge, response, remoteIp).map { response =>
+            response.fold(   
+                error => {
+                    // captcha incorrect or a technical error
+                },  
+                success => {
+                    // captcha passed
+                }
+            )
+        }    
+    }
