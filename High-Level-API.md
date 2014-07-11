@@ -32,21 +32,21 @@ Optionally, you can also have the following extra configuration settings:
 
 
 ##View Template
-In your view template, you need to include a `recaptchaField` view helper tag within a `form` tag. Here is a very simple example:
+In your view template, you need to include a `recaptcha.recaptchaField` view helper tag within a `form` tag. Here is a very simple example:
 
-    @(userForm: Form[MyModelObject])
+    @(myForm: Form[MyModelObject])
     
     ..html header..
     
     @helper.form(action = routes.ExampleForm.submitForm()) {
-        @helper.inputText(userForm("field1"))
-        @helper.inputText(userForm("field2"))
-        @recaptcha.recaptchaField(form = userForm, fieldName = "captcha")
+        @helper.inputText(myForm("field1"))
+        @helper.inputText(myForm("field2"))
+        @recaptcha.recaptchaField(form = myForm, fieldName = "captcha")
     }
     
     ..html footer..
 
-The complete list of `recaptchaField` parameters is as follows (I recommend referencing these by name):
+The complete list of `recaptcha.recaptchaField` parameters is as follows (I recommend referencing these by name):
 * ``form: Form[_]`` - the Play Form
 * ``fieldName: String`` - the name of the field
 * ``tabindex: Option[Int]`` - the HTML tabindex, default is ``None``
