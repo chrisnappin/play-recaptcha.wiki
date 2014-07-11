@@ -5,12 +5,12 @@ with [Google reCAPTCHA](http://www.google.com/recaptcha) in a reactive (non-bloc
 
 | Module Revision | Play Version | Scala Versions |
 |:---------------:|:------------:|:--------------:|
-|TBC              |2.3.0         |2.10.4, 2.11.1  |
+|0.8              |2.3.0         |2.10.4, 2.11.1  |
 
 ##Module Dependency
 The play-recaptcha module is distributed using Maven Central so it can be easily added as a library dependency in your Play Application's SBT build scripts, as follows:
 
-    "com.nappin" %% "play-recaptcha" % "TBC"
+    "com.nappin" %% "play-recaptcha" % "0.8"
 
 ##How to use
 Please see this [example application](http://www.github.com/chrisnappin/play-recaptcha-example) for details of
