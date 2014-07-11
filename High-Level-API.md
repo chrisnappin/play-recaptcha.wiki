@@ -25,8 +25,8 @@ The following configuration settings must be added to your *application.conf* fi
 
 Optionally, you can also have the following extra configuration settings:
 
-* `recpatch.requestTimeout` - the timeout duration to use when contacting Google reCAPTCHA. The default is **10 seconds**
-* `recpatch.theme` - the reCAPTCHA widget theme to use (see [Google reCAPTCHA standard theme names](https://developers.google.com/recaptcha/docs/customization) for a list of possible values, and what they look like. The default is **red**
+* `recpatcha.requestTimeout` - the timeout duration to use when contacting Google reCAPTCHA. The default is **10 seconds**
+* `recpatcha.theme` - the reCAPTCHA widget theme to use (see [Google reCAPTCHA standard theme names](https://developers.google.com/recaptcha/docs/customization) for a list of possible values, and what they look like. The default is **red**
 
 (see [application.conf](https://github.com/chrisnappin/play-recaptcha-example/blob/master/conf/application.conf) for a complete example)
 
