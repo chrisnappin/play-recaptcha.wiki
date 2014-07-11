@@ -36,6 +36,6 @@ The ``verify`` method does the following:
 
 Note that it doesn't check whether the ``response`` parameter is empty, it calls reCAPTCHA regardless.
 
-This method can also throw IllegalStateException if it encounters odd situations like the play-recaptcha module isn't enabled (e.g. because of missing mandatory configuration). You shouldn't need to explicitly catch this exception, as these are fatal errors you should only get in early development.
+This method can also throw ``IllegalStateException`` if it encounters odd situations like the play-recaptcha module isn't enabled (e.g. because of missing mandatory configuration). You shouldn't need to explicitly catch this exception, as this is a fatal error you should only get if you've made a development error (you test your application thoroughly, right?).
 
-An ``Error`` result has a ``code`` property, which can be the result from reCAPTCHA itself or one of the internal constants defined in ``RecaptchaErrorCode`` (e.g. ``apiError``).
+An ``Error`` result has a ``code`` property, which can be the result from reCAPTCHA itself (see [Google reCAPTCHA Error Code Reference](https://developers.google.com/recaptcha/docs/verify) or one of the internal constants defined in ``RecaptchaErrorCode`` (e.g. ``apiError``).
