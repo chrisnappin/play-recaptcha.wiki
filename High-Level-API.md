@@ -8,12 +8,11 @@ Before you can use the play-recaptcha module, you need to have registered with
 The play-recaptcha module is distributed via Maven Central, so you can add the module as a build dependency in SBT. In your top-level *build.sbt* file, add the following:
 
     libraryDependencies ++= Seq(
-      "com.nappin.play" %% "play-recaptcha" % "TBC" 
+      "com.nappin.play" %% "play-recaptcha" % "0.8" 
     )
 
-The useful `%%` syntax means SBT will select the appropriate binary for your Scala version, and `TBC` is the
-play-recaptcha module version number to use - since SBT uses ivy the version number can be alternatively be an 
-expression such as `1.+`. 
+The useful `%%` syntax means SBT will select the appropriate binary for your Scala version, and `0.8` is the
+play-recaptcha module version number being used - since SBT uses ivy the version number can be alternatively be an expression such as `1.+` (meaning any version 1.x release). 
 
 (see [build.sbt](https://github.com/chrisnappin/play-recaptcha-example/blob/master/build.sbt) for a complete example)
 
@@ -58,7 +57,7 @@ The complete list of `recaptchaField` parameters is as follows (I recommend refe
 
 ##Messages
 If defined, the following message keys will be used:
-* ``fieldName`` (as defined by the parameter to ``recaptchaField`` tag) - the field label
+* *fieldName* (as defined by the parameter to ``recaptchaField`` tag) - the field label
 * ``error.required`` - shown if no text entered into the captcha field
 * ``error.captchaIncorrect`` - shown if captcha was incorrect
   * default message is ``Incorrect, please try again``
