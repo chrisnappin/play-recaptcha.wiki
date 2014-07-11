@@ -1,5 +1,4 @@
-This is a [Play Framework](http://www.playframework.com) module, for Scala Play 2.x, to provide integration 
-with [Google reCAPTCHA](http://www.google.com/recaptcha) in a reactive (non-blocking) manner.
+This is a [Play Framework](http://www.playframework.com) module, for Scala and Play 2.x, to provide integration with [Google reCAPTCHA](http://www.google.com/recaptcha) in a reactive (non-blocking) manner.
 
 ## Latest Release
 
