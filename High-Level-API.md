@@ -8,7 +8,7 @@ Before you can use the play-recaptcha module, you need to have registered with
 The play-recaptcha module is distributed via Maven Central, so you can add the module as a build dependency in SBT. In your top-level *build.sbt* file, add the following:
 
     libraryDependencies ++= Seq(
-      "com.nappin.play" %% "play-recaptcha" % "0.8" 
+      "com.nappin" %% "play-recaptcha" % "0.8" 
     )
 
 The useful `%%` syntax means SBT will select the appropriate binary for your Scala version, and `0.8` is the
