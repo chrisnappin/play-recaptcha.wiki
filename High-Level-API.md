@@ -56,13 +56,13 @@ In your view template, you need to include a `recaptcha.recaptchaField` view hel
 
 The complete list of `recaptcha.recaptchaField` parameters is as follows (I recommend referencing these by name):
 * Explicit parameters:
-** ``form: Form[_]`` - the Play Form
-** ``fieldName: String`` - the name of the field
-** ``tabindex: Option[Int]`` - the HTML tabindex, default is ``None``
-** ``isRequired: Boolean`` - whether to show the Play ``constraint.required`` message, default is ``false`` (note that the recaptcha field is always processed as if having a **required** form validation constraint)
+  * ``form: Form[_]`` - the Play Form
+  * ``fieldName: String`` - the name of the field
+  * ``tabindex: Option[Int]`` - the HTML tabindex, default is ``None``
+  * ``isRequired: Boolean`` - whether to show the Play ``constraint.required`` message, default is ``false`` (note that the recaptcha field is always processed as if having a **required** form validation constraint)
 * Implicit parameters:
-** ``request: Request[AnyContent]`` - the current web request
-** ``lang: Lang`` - the user's preferred language (from the request)
+  * ``request: Request[AnyContent]`` - the current web request
+  * ``lang: Lang`` - the user's preferred language (from the request)
 
 (see [form.scala.html](https://github.com/chrisnappin/play-recaptcha-example/blob/master/app/views/form.scala.html) for a complete example)
 
