@@ -20,9 +20,10 @@ play-recaptcha module version number being used - since SBT uses ivy the version
 ##Configuration
 The following configuration settings must be added to your *application.conf* file:
 
-* `recaptcha.privateKey` - this is your private reCAPTCHA key
-
-* `recaptcha.publicKey` - this is your public reCAPTCHA key
+Configuration Key|Description
+-----------------|-----------
+`recaptcha.privateKey`|This is your private reCAPTCHA key
+`recaptcha.publicKey`|This is your public reCAPTCHA key
 
 Optionally, you can also have the following extra configuration settings:
 
