@@ -7,12 +7,16 @@ This is a [Play Framework](http://www.playframework.com) module, for Scala and P
 |0.9              |2.3.0         |2.10.4, 2.11.1  |
 
 ### Changelog
-Release 0.9 added full support for internationalisation (Play i18n and reCAPTCHA language and custom strings), and security settings.
+Release 0.9 
+Added full support for internationalisation (Play i18n and reCAPTCHA language and custom strings), and security settings.
+
+Release 0.8
+Initial release
 
 ##Module Dependency
 The play-recaptcha module is distributed using Maven Central so it can be easily added as a library dependency in your Play Application's SBT build scripts, as follows:
 
-    "com.nappin" %% "play-recaptcha" % "0.8"
+    "com.nappin" %% "play-recaptcha" % "0.9"
 
 ##How to use
 Please see this [example application](http://www.github.com/chrisnappin/play-recaptcha-example) for details of
