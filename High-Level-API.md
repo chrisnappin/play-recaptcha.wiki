@@ -30,7 +30,7 @@ Optionally, you can also have the following extra configuration settings:
 Configuration Key|Description|Default Value
 -----------------|-----------|-------------
 recpatcha.requestTimeout|The timeout duration to use when contacting Google reCAPTCHA|10 seconds
-recpatcha.theme|The reCAPTCHA widget theme to use (see [Google reCAPTCHA standard theme names](https://developers.google.com/recaptcha/docs/customization) for a list of possible values, and what they look like|red
+recpatcha.theme|The reCAPTCHA widget theme to use (see [Google reCAPTCHA standard theme names](https://developers.google.com/recaptcha/docs/customization) for a list of possible values, and what they look like)|red
 recaptcha.defaultLanguage|The language to use if the user's browser only prefers languages unsupported by reCAPTCHA|en
 recaptcha.useSecureWidgetUrl|Whether to use SSL to render the reCAPTCHA widget. Set to true to avoid browser warnings if your web site uses SSL|false
 recaptcha.useSecureVerifyUrl|Whether to use SSL to invoke the reCAPTCHA web service API. Set to true if you want to secure communication when verifying captchas|false
@@ -55,10 +55,14 @@ In your view template, you need to include a `recaptcha.recaptchaField` view hel
     ..html footer..
 
 The complete list of `recaptcha.recaptchaField` parameters is as follows (I recommend referencing these by name):
-* ``form: Form[_]`` - the Play Form
-* ``fieldName: String`` - the name of the field
-* ``tabindex: Option[Int]`` - the HTML tabindex, default is ``None``
-* ``isRequired: Boolean`` - whether to show the Play ``constraint.required`` message, default is ``false`` (note that the recaptcha field is always processed as if having a **required** form validation constraint)
+* Explicit parameters:
+** ``form: Form[_]`` - the Play Form
+** ``fieldName: String`` - the name of the field
+** ``tabindex: Option[Int]`` - the HTML tabindex, default is ``None``
+** ``isRequired: Boolean`` - whether to show the Play ``constraint.required`` message, default is ``false`` (note that the recaptcha field is always processed as if having a **required** form validation constraint)
+* Implicit parameters:
+** ``request: Request[AnyContent]`` - the current web request
+** ``lang: Lang`` - the user's preferred language (from the request)
 
 (see [form.scala.html](https://github.com/chrisnappin/play-recaptcha-example/blob/master/app/views/form.scala.html) for a complete example)
 
