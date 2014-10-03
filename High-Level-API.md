@@ -80,6 +80,17 @@ error.required|Shown if no text entered into the captcha field|The Play default
 error.captchaIncorrect|Shown if captcha was incorrect|Incorrect, please try again
 error.recaptchaNotReachable|Shown if there is an error contacting the reCAPTCHA API (e.g. Network timeout)|Unable to contact Recaptcha
 error.apiError|Shown if reCAPTCHA returns a response that the play-recaptcha module doesn't understand (e.g. Google have changed its functionality)|Invalid response from Recaptcha
+recaptcha.visualChallenge|Shown by reCAPTCHA widget|Get a visual challenge
+recaptcha.audioChallenge|Shown by reCAPTCHA widget|Get an audio challenge
+recaptcha.refreshButton|Shown by reCAPTCHA widget|Get a new challenge
+recaptcha.instructionsVisual|Shown by reCAPTCHA widget|Type the text
+recaptcha.instructionsAudio|Shown by reCAPTCHA widget|Type what you hear
+recaptcha.helpButton|Shown by reCAPTCHA widget|Help
+recaptcha.playAgain|Shown by reCAPTCHA widget|Play sound again
+recaptcha.cantHearThis|Shown by reCAPTCHA widget|Download sound as MP3
+recaptcha.incorrectTryAgain|Shown by reCAPTCHA widget|Incorrect. Try again.
+recaptcha.imageAltText|Shown by reCAPTCHA widget|reCAPTCHA challenge image
+recaptcha.privacyAndTerms|Shown by reCAPTCHA widget|Privacy & Terms
 
 (see [messages](https://github.com/chrisnappin/play-recaptcha-example/blob/master/conf/messages) for a complete example)
 
