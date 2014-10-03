@@ -71,15 +71,15 @@ The complete list of `recaptcha.recaptchaField` parameters is as follows (I reco
 
 
 ##Messages
-If defined, the following message keys will be used:
-* *``fieldName``* (as defined by the parameter to ``recaptchaField`` tag) - the field label
-* ``error.required`` - shown if no text entered into the captcha field (or any other **required** fields you have defined in your form)
-* ``error.captchaIncorrect`` - shown if captcha was incorrect
-  * default message is *Incorrect, please try again*
-* ``error.recaptchaNotReachable`` - shown if there is an error contacting the reCAPTCHA API (e.g. Network timeout)
-  * default message is *Unable to contact Recaptcha*
-* ``error.apiError`` - shown if reCAPTCHA returns a response that the play-recaptcha module doesn't understand (e.g. Google have changed its functionality)
-  * default message is *Invalid response from Recaptcha*
+If defined, play-recaptcha supports the following message keys:
+
+Message Key|Description|Default Message
+-----------|-----------|---------------
+as defined by the parameter to ``recaptchaField`` tag|The field label|None
+error.required|Shown if no text entered into the captcha field|The Play default
+error.captchaIncorrect|Shown if captcha was incorrect|Incorrect, please try again
+error.recaptchaNotReachable|Shown if there is an error contacting the reCAPTCHA API (e.g. Network timeout)|Unable to contact Recaptcha
+error.apiError|Shown if reCAPTCHA returns a response that the play-recaptcha module doesn't understand (e.g. Google have changed its functionality)|Invalid response from Recaptcha
 
 (see [messages](https://github.com/chrisnappin/play-recaptcha-example/blob/master/conf/messages) for a complete example)
 
