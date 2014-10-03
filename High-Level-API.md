@@ -22,20 +22,18 @@ The following configuration settings must be added to your *application.conf* fi
 
 Configuration Key|Description
 -----------------|-----------
-`recaptcha.privateKey`|This is your private reCAPTCHA key
-`recaptcha.publicKey`|This is your public reCAPTCHA key
+recaptcha.privateKey|This is your private reCAPTCHA key
+recaptcha.publicKey|This is your public reCAPTCHA key
 
 Optionally, you can also have the following extra configuration settings:
 
-* `recpatcha.requestTimeout` - the timeout duration to use when contacting Google reCAPTCHA. The default is **10 seconds**
-
-* `recpatcha.theme` - the reCAPTCHA widget theme to use (see [Google reCAPTCHA standard theme names](https://developers.google.com/recaptcha/docs/customization) for a list of possible values, and what they look like. The default is **red**
-
-* `recaptcha.defaultLanguage` - the language to use if the user's browser only prefers languages unsupported by reCAPTCHA. The default is **en**
-
-* `recaptcha.useSecureWidgetUrl` - whether to use SSL to render the reCAPTCHA widget. Set to true to avoid browser warnings if your web site uses SSL. The default is **false**
-
-* `recaptcha.useSecureVerifyUrl` - whether to use SSL to invoke the reCAPTCHA web service API. Set to true if you want to secure communication when verifying captchas. The default is **false**
+Configuration Key|Description|Default Value
+-----------------|-----------|-------------
+recpatcha.requestTimeout|The timeout duration to use when contacting Google reCAPTCHA|10 seconds
+recpatcha.theme|The reCAPTCHA widget theme to use (see [Google reCAPTCHA standard theme names](https://developers.google.com/recaptcha/docs/customization) for a list of possible values, and what they look like|red
+recaptcha.defaultLanguage|The language to use if the user's browser only prefers languages unsupported by reCAPTCHA|en
+recaptcha.useSecureWidgetUrl|Whether to use SSL to render the reCAPTCHA widget. Set to true to avoid browser warnings if your web site uses SSL|false
+recaptcha.useSecureVerifyUrl|Whether to use SSL to invoke the reCAPTCHA web service API. Set to true if you want to secure communication when verifying captchas|false
 
 
 (see [application.conf](https://github.com/chrisnappin/play-recaptcha-example/blob/master/conf/application.conf) for a complete example)
