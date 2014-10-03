@@ -40,6 +40,8 @@ The play-recaptcha module also integrates with Play i18n, and optionally allows 
 
 Note that these options refer to labels and messages shown by the reCAPCTHA widget or error messages returned by the play-recaptcha module. From my own testing, regardless of the language requested the captcha challenge (visual and audio) is always in English.
     
+The [play-recaptcha example application](https://github.com/chrisnappin/play-recaptcha-example) is internationalised to two languages (English, French) as an example.
+
 ##View Template
 In your view template, you need to include a `recaptcha.recaptchaField` view helper tag within a `form` tag. Here is a very simple example:
 
