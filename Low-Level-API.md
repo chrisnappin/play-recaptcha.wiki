@@ -3,10 +3,14 @@ The play-recaptcha Low Level API has the same pre-requisites, requirements and c
 ##View Template
 In your view template, you need to include a ``recaptcha.recaptchaWidget`` view helper tag, which has the following parameters (I recommend referencing these by name):
 
-* ``error: Option[String]`` - the reCAPTCHA error code, default is ``None``
-* ``tabindex: Option[Int]`` - the HTML tabindex, default is None
+* Explicit parameters:
+  * ``error: Option[String]`` - the reCAPTCHA error code, default is ``None``
+  * ``tabindex: Option[Int]`` - the HTML tabindex, default is None
+* Implicit parameters:
+  * ``request: Request[AnyContent]`` - the current web request
+  * ``lang: Lang`` - the current language (from the request)
 
-The error code is passed to the reCAPTCHA API to render the widget, although I've never seen this produce anything visual to help the end user. No messages (labels, error messages etc) are used by the ``recaptcha.recaptchaWidget``, you will need to handle this yourself along with the rest of the HTML for your form field.
+The error code is passed to the reCAPTCHA API to render the widget, although I've never seen this produce anything visual to help the end user. No messages (labels, error messages etc) are used by the ``recaptcha.recaptchaWidget``, you will need to handle this yourself along with the rest of the HTML for your form field. The custom messages defined in the High Level API as shown by reCAPTCHA are passed by the ``recaptcha.recaptchaWidget``, as is the Play i18n/reCAPTCHA language integration.
 
 ##Controller
 Within your controller, you simply instantiate a verifier:
