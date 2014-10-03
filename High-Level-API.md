@@ -8,10 +8,10 @@ Before you can use the play-recaptcha module, you need to have registered with
 The play-recaptcha module is distributed via Maven Central, so you can add the module as a build dependency in SBT. In your top-level *build.sbt* file, add the following:
 
     libraryDependencies ++= Seq(
-      "com.nappin" %% "play-recaptcha" % "0.8" 
+      "com.nappin" %% "play-recaptcha" % "0.9" 
     )
 
-The useful `%%` syntax means SBT will select the appropriate binary for your Scala version, and `0.8` is the
+The useful `%%` syntax means SBT will select the appropriate binary for your Scala version, and `0.9` is the
 play-recaptcha module version number being used - since SBT uses ivy the version number can be alternatively be an expression such as `1.+` (meaning any version 1.x release). 
 
 (see [build.sbt](https://github.com/chrisnappin/play-recaptcha-example/blob/master/build.sbt) for a complete example)
@@ -27,7 +27,9 @@ Optionally, you can also have the following extra configuration settings:
 
 * `recpatcha.requestTimeout` - the timeout duration to use when contacting Google reCAPTCHA. The default is **10 seconds**
 * `recpatcha.theme` - the reCAPTCHA widget theme to use (see [Google reCAPTCHA standard theme names](https://developers.google.com/recaptcha/docs/customization) for a list of possible values, and what they look like. The default is **red**
-
+* `recaptcha.defaultLanguage` - the language to use if the user's browser only prefers languages unsupported by reCAPTCHA. The default is **en**
+* `recaptcha.useSecureWidgetUrl` - whether to use SSL to render the reCAPTCHA widget. Set to true to avoid browser warnings if your web site uses SSL. The default is **false**
+* `recaptcha.useSecureVerifyUrl` - whether to use SSL to invoke the reCAPTCHA web service API. Set to true if you want to secure communication when verifying captchas. The default is **false**
 (see [application.conf](https://github.com/chrisnappin/play-recaptcha-example/blob/master/conf/application.conf) for a complete example)
 
 
