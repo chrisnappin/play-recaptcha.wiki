@@ -4,7 +4,10 @@ This is a [Play Framework](http://www.playframework.com) module, for Scala and P
 
 | Module Revision | Play Version | Scala Versions |
 |:---------------:|:------------:|:--------------:|
-|0.8              |2.3.0         |2.10.4, 2.11.1  |
+|0.9              |2.3.0         |2.10.4, 2.11.1  |
+
+### Changelog
+Release 0.9 added full support for internationalisation (Play i18n and reCAPTCHA language and custom strings), and security settings.
 
 ##Module Dependency
 The play-recaptcha module is distributed using Maven Central so it can be easily added as a library dependency in your Play Application's SBT build scripts, as follows:
