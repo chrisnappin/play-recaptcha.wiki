@@ -18,17 +18,12 @@ play-recaptcha module version number being used - since SBT uses ivy the version
 
 
 ##Configuration
-The following configuration settings must be added to your *application.conf* file:
-
-Configuration Key|Description
------------------|-----------
-recaptcha.privateKey|This is your private reCAPTCHA key
-recaptcha.publicKey|This is your public reCAPTCHA key
-
-Optionally, you can also have the following extra configuration settings:
+The play-recaptcha module supports the following configuration settings in your *application.conf* file:
 
 Configuration Key|Description|Default Value
 -----------------|-----------|-------------
+recaptcha.privateKey|Your private reCAPTCHA key|None
+recaptcha.publicKey|Your public reCAPTCHA key|None
 recpatcha.requestTimeout|The timeout duration to use when contacting Google reCAPTCHA|10 seconds
 recpatcha.theme|The reCAPTCHA widget theme to use (see [Google reCAPTCHA standard theme names](https://developers.google.com/recaptcha/docs/customization) for a list of possible values, and what they look like)|red
 recaptcha.defaultLanguage|The language to use if the user's browser only prefers languages unsupported by reCAPTCHA|en
