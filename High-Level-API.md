@@ -33,7 +33,13 @@ recaptcha.useSecureVerifyUrl|Whether to use SSL to invoke the reCAPTCHA web serv
 
 (see [application.conf](https://github.com/chrisnappin/play-recaptcha-example/blob/master/conf/application.conf) for a complete example)
 
+## Internationalisation
+reCAPTCHA supports a limited number of languages (see [table of supported options](https://developers.google.com/recaptcha/docs/customization#i18n) for the latest list). Your end users can set a list of preferred languages in their web browser. The play-recaptcha module will automatically identify the most suitable supported language for reCAPTCHA to use, falling back to the `recaptcha.defaultLanguage` setting if no preferred language is supported.
 
+The play-recaptcha module also integrates with Play i18n, and optionally allows you to override any of the labels, messages and errors using Play i18n `messages` files (defined for any language/locale/etc). Using this mechanism you can get the reCAPTCHA widget to support any language at all, beyond the limited list mentioned above. This also gives you the power to change the default messages if you prefer, even if you only want to use one language.
+
+Note that these options refer to labels and messages shown by the reCAPCTHA widget or error messages returned by the play-recaptcha module. From my own testing, regardless of the language requested the captcha challenge (visual and audio) is always in English.
+    
 ##View Template
 In your view template, you need to include a `recaptcha.recaptchaField` view helper tag within a `form` tag. Here is a very simple example:
 
