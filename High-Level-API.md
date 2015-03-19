@@ -18,19 +18,35 @@ play-recaptcha module version number being used - since SBT uses ivy the version
 
 
 ##Configuration
+### reCAPTCHA Version 2
 The play-recaptcha module supports the following configuration settings in your *application.conf* file:
 
 Configuration Key|Description|Default Value
 -----------------|-----------|-------------
 recaptcha.privateKey|Your private (secret) reCAPTCHA key|None
 recaptcha.publicKey|Your public (site) reCAPTCHA key|None
-recaptcha.apiVersion|The reCAPTCHA version to use (1 or 2)|None
+recaptcha.apiVersion|Must be set to ''2''|None
 recpatcha.requestTimeout|The timeout duration to use when contacting Google reCAPTCHA|10 seconds
-recpatcha.theme|The reCAPTCHA widget theme to use (see [reCAPTCHA v2 themes](https://developers.google.com/recaptcha/docs/display#config) or [reCAPTCHA v1 themes](https://developers.google.com/recaptcha/old/docs/customization) for a list of possible values, and what they look like)|red (v1) or light (v2)
-recaptcha.type|**reCAPTCHA v2 only:** The type of captcha to use (image or audio)|image
-recaptcha.defaultLanguage|**reCAPTCHA v1 only:** The language to use if the user's browser only prefers languages unsupported by reCAPTCHA|en
-recaptcha.useSecureWidgetUrl|**reCAPTCHA v1 only:** Whether to use SSL to render the reCAPTCHA widget. Set to true to avoid browser warnings if your web site uses SSL|false
-recaptcha.useSecureVerifyUrl|**reCAPTCHA v1 only:** Whether to use SSL to invoke the reCAPTCHA web service API. Set to true if you want to secure communication when verifying captchas|false
+recpatcha.theme|The reCAPTCHA widget theme to use (see [reCAPTCHA v2 themes](https://developers.google.com/recaptcha/docs/display#config) for a list of possible values|light
+recaptcha.type|The type of captcha to use (image or audio)|image
+
+
+(see [application.conf](https://github.com/chrisnappin/play-recaptcha-v2-example/blob/master/conf/application.conf) for a complete example)
+
+
+### reCAPTCHA Version 1
+The play-recaptcha module supports the following configuration settings in your *application.conf* file:
+
+Configuration Key|Description|Default Value
+-----------------|-----------|-------------
+recaptcha.privateKey|Your private (secret) reCAPTCHA key|None
+recaptcha.publicKey|Your public (site) reCAPTCHA key|None
+recaptcha.apiVersion|Must be set to ''1''|None
+recpatcha.requestTimeout|The timeout duration to use when contacting Google reCAPTCHA|10 seconds
+recpatcha.theme|The reCAPTCHA widget theme to use (see [reCAPTCHA v1 themes](https://developers.google.com/recaptcha/old/docs/customization) for a list of possible values, and what they look like)|red
+recaptcha.defaultLanguage|The language to use if the user's browser only prefers languages unsupported by reCAPTCHA|en
+recaptcha.useSecureWidgetUrl|Whether to use SSL to render the reCAPTCHA widget. Set to true to avoid browser warnings if your web site uses SSL|false
+recaptcha.useSecureVerifyUrl|Whether to use SSL to invoke the reCAPTCHA web service API. Set to true if you want to secure communication when verifying captchas|false
 
 
 (see [application.conf](https://github.com/chrisnappin/play-recaptcha-example/blob/master/conf/application.conf) for a complete example)
