@@ -68,7 +68,7 @@ Note that these options refer to labels and messages shown by the reCAPCTHA widg
 The [play-recaptcha example application](https://github.com/chrisnappin/play-recaptcha-example) is internationalised to two languages (English, French) as an example.
 
 ##View Template
-In your view template, you need to include a `recaptcha.recaptchaField` view helper tag within a `form` tag. Here is a very simple example:
+In your view template, you need to include a `recaptcha.recaptchaField` view helper tag within a `form` tag. This will render all of the JavaScript and HTML required for the reCAPTCHA, plus by default the `noscript` option for browsers with JavaScript turned off (typically rare these days). Here is a very simple example:
 
     @(myForm: Form[MyModelObject])
     
@@ -86,7 +86,8 @@ The complete list of `recaptcha.recaptchaField` parameters is as follows (I reco
 * Explicit parameters:
   * ``form: Form[_]`` - the Play Form
   * ``fieldName: String`` - the name of the field
-  * ``tabindex: Option[Int]`` - the HTML tabindex, default is ``None``
+  * ``tabindex: Option[Int]`` - the HTML tabindex, default is ``None`` (used by reCAPTCHA v1 only)
+  * ``includeNoScript: Boolean`` - whether to support non-JavaScript clients, default is ``true`` (used by reCAPTCHA v2 only)
   * ``isRequired: Boolean`` - whether to show the Play ``constraint.required`` message, default is ``false`` (note that the recaptcha field is always processed as if having a **required** form validation constraint)
 * Implicit parameters:
   * ``request: Request[AnyContent]`` - the current web request
