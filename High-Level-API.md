@@ -68,7 +68,7 @@ Note that these options refer to labels and messages shown by the reCAPCTHA widg
 The [play-recaptcha example application](https://github.com/chrisnappin/play-recaptcha-example) is internationalised to two languages (English, French) as an example.
 
 ##View Template
-In your view template, you need to include a `recaptcha.recaptchaField` view helper tag within a `form` tag. This will render all of the JavaScript and HTML required for the reCAPTCHA, plus by default the `noscript` option for browsers with JavaScript turned off (typically rare these days). Here is a very simple example:
+In your view template, you need to include a `recaptcha.recaptchaField` view helper tag within a `form` tag. This will render all of the JavaScript and HTML required for reCAPTCHA, plus by default the `noscript` option for browsers with JavaScript turned off (typically rare these days). Here is a very simple example:
 
     @(myForm: Form[MyModelObject])
     
@@ -103,20 +103,20 @@ Message Key|Description|Default Message
 -----------|-----------|---------------
 as defined by the parameter to ``recaptchaField`` tag|The field label|None
 error.required|Shown if no text entered into the captcha field|The Play default
-error.captchaIncorrect|Shown if captcha was incorrect|Incorrect, please try again
+error.captchaIncorrect|Shown if captcha was incorrect (reCAPTCHA version 1 only)|Incorrect, please try again
 error.recaptchaNotReachable|Shown if there is an error contacting the reCAPTCHA API (e.g. Network timeout)|Unable to contact Recaptcha
 error.apiError|Shown if reCAPTCHA returns a response that the play-recaptcha module doesn't understand (e.g. Google have changed its functionality)|Invalid response from Recaptcha
-recaptcha.visualChallenge|Shown by reCAPTCHA widget|Get a visual challenge
-recaptcha.audioChallenge|Shown by reCAPTCHA widget|Get an audio challenge
-recaptcha.refreshButton|Shown by reCAPTCHA widget|Get a new challenge
-recaptcha.instructionsVisual|Shown by reCAPTCHA widget|Type the text
-recaptcha.instructionsAudio|Shown by reCAPTCHA widget|Type what you hear
-recaptcha.helpButton|Shown by reCAPTCHA widget|Help
-recaptcha.playAgain|Shown by reCAPTCHA widget|Play sound again
-recaptcha.cantHearThis|Shown by reCAPTCHA widget|Download sound as MP3
-recaptcha.incorrectTryAgain|Shown by reCAPTCHA widget|Incorrect. Try again.
-recaptcha.imageAltText|Shown by reCAPTCHA widget|reCAPTCHA challenge image
-recaptcha.privacyAndTerms|Shown by reCAPTCHA widget|Privacy & Terms
+recaptcha.visualChallenge|Shown by reCAPTCHA version 1 widget|Get a visual challenge
+recaptcha.audioChallenge|Shown by reCAPTCHA version 1 widget|Get an audio challenge
+recaptcha.refreshButton|Shown by reCAPTCHA version 1 widget|Get a new challenge
+recaptcha.instructionsVisual|Shown by reCAPTCHA version 1 widget|Type the text
+recaptcha.instructionsAudio|Shown by reCAPTCHA version 1 widget|Type what you hear
+recaptcha.helpButton|Shown by reCAPTCHA version 1 widget|Help
+recaptcha.playAgain|Shown by reCAPTCHA version 1 widget|Play sound again
+recaptcha.cantHearThis|Shown by reCAPTCHA version 1 widget|Download sound as MP3
+recaptcha.incorrectTryAgain|Shown by reCAPTCHA version 1 widget|Incorrect. Try again.
+recaptcha.imageAltText|Shown by reCAPTCHA version 1 widget|reCAPTCHA challenge image
+recaptcha.privacyAndTerms|Shown by reCAPTCHA version 1 widget|Privacy & Terms
 
 (see [messages](https://github.com/chrisnappin/play-recaptcha-example/blob/master/conf/messages) for a complete example)
 
