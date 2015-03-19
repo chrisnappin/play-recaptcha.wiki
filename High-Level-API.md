@@ -25,9 +25,9 @@ Configuration Key|Description|Default Value
 -----------------|-----------|-------------
 recaptcha.privateKey|Your private (secret) reCAPTCHA key|None
 recaptcha.publicKey|Your public (site) reCAPTCHA key|None
-recaptcha.apiVersion|Must be set to ''2''|None
+recaptcha.apiVersion|Must be set to `2`|None
 recpatcha.requestTimeout|The timeout duration to use when contacting Google reCAPTCHA|10 seconds
-recpatcha.theme|The reCAPTCHA widget theme to use (see [reCAPTCHA v2 themes](https://developers.google.com/recaptcha/docs/display#config) for a list of possible values|light
+recpatcha.theme|The reCAPTCHA widget theme to use (see [reCAPTCHA v2 themes](https://developers.google.com/recaptcha/docs/display#config) for a list of possible values)|light
 recaptcha.type|The type of captcha to use (image or audio)|image
 
 
@@ -41,7 +41,7 @@ Configuration Key|Description|Default Value
 -----------------|-----------|-------------
 recaptcha.privateKey|Your private (secret) reCAPTCHA key|None
 recaptcha.publicKey|Your public (site) reCAPTCHA key|None
-recaptcha.apiVersion|Must be set to ''1''|None
+recaptcha.apiVersion|Must be set to `1`|None
 recpatcha.requestTimeout|The timeout duration to use when contacting Google reCAPTCHA|10 seconds
 recpatcha.theme|The reCAPTCHA widget theme to use (see [reCAPTCHA v1 themes](https://developers.google.com/recaptcha/old/docs/customization) for a list of possible values, and what they look like)|red
 recaptcha.defaultLanguage|The language to use if the user's browser only prefers languages unsupported by reCAPTCHA|en
