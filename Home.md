@@ -23,7 +23,7 @@ The play-recaptcha module is distributed using Maven Central so it can be easily
     "com.nappin" %% "play-recaptcha" % "1.0"
 
 ##How to use
-Please see this [example application](http://www.github.com/chrisnappin/play-recaptcha-example) for details of
+Please see these examples [reCAPTCHA version 1 example application](http://www.github.com/chrisnappin/play-recaptcha-example) or [reCAPTCHA version 2 example application](http://www.github.com/chrisnappin/play-recaptcha-v2-example) for details of
 how to use this module in your own Scala Play 2.x web applications. You can download this code and run it in Play, or you can follow the instructions below to add this module to an existing web application.
 
 The play-recaptcha module comes with two APIs:
