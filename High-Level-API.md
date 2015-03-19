@@ -2,16 +2,16 @@ To add the play-recaptcha module to an existing web application, please follow t
 
 ##Pre-requisites
 Before you can use the play-recaptcha module, you need to have registered with 
-[Google reCAPTCHA](http://www.google.com/recaptcha) to obtain your **private** and **public** keys, which you will need below.
+[Google reCAPTCHA](http://www.google.com/recaptcha) to obtain your **private** (**secret**) and **public** (**site**) keys, which you will need below.
 
 ##Build Dependency
 The play-recaptcha module is distributed via Maven Central, so you can add the module as a build dependency in SBT. In your top-level *build.sbt* file, add the following:
 
     libraryDependencies ++= Seq(
-      "com.nappin" %% "play-recaptcha" % "0.9" 
+      "com.nappin" %% "play-recaptcha" % "1.0" 
     )
 
-The useful `%%` syntax means SBT will select the appropriate binary for your Scala version, and `0.9` is the
+The useful `%%` syntax means SBT will select the appropriate binary for your Scala version, and `1.0` is the
 play-recaptcha module version number being used - since SBT uses ivy the version number can be alternatively be an expression such as `1.+` (meaning any version 1.x release). 
 
 (see [build.sbt](https://github.com/chrisnappin/play-recaptcha-example/blob/master/build.sbt) for a complete example)
@@ -22,13 +22,15 @@ The play-recaptcha module supports the following configuration settings in your 
 
 Configuration Key|Description|Default Value
 -----------------|-----------|-------------
-recaptcha.privateKey|Your private reCAPTCHA key|None
-recaptcha.publicKey|Your public reCAPTCHA key|None
+recaptcha.privateKey|Your private (secret) reCAPTCHA key|None
+recaptcha.publicKey|Your public (site) reCAPTCHA key|None
+recaptcha.apiVersion|The reCAPTCHA version to use (1 or 2)|None
 recpatcha.requestTimeout|The timeout duration to use when contacting Google reCAPTCHA|10 seconds
-recpatcha.theme|The reCAPTCHA widget theme to use (see [Google reCAPTCHA standard theme names](https://developers.google.com/recaptcha/docs/customization) for a list of possible values, and what they look like)|red
-recaptcha.defaultLanguage|The language to use if the user's browser only prefers languages unsupported by reCAPTCHA|en
-recaptcha.useSecureWidgetUrl|Whether to use SSL to render the reCAPTCHA widget. Set to true to avoid browser warnings if your web site uses SSL|false
-recaptcha.useSecureVerifyUrl|Whether to use SSL to invoke the reCAPTCHA web service API. Set to true if you want to secure communication when verifying captchas|false
+recpatcha.theme|The reCAPTCHA widget theme to use (see [reCAPTCHA v2 themes](https://developers.google.com/recaptcha/docs/display#config) or [reCAPTCHA v1 themes](https://developers.google.com/recaptcha/old/docs/customization) for a list of possible values, and what they look like)|red (v1) or light (v2)
+recaptcha.type|**reCAPTCHA v2 only:** The type of captcha to use (image or audio)|image
+recaptcha.defaultLanguage|**reCAPTCHA v1 only:** The language to use if the user's browser only prefers languages unsupported by reCAPTCHA|en
+recaptcha.useSecureWidgetUrl|**reCAPTCHA v1 only:** Whether to use SSL to render the reCAPTCHA widget. Set to true to avoid browser warnings if your web site uses SSL|false
+recaptcha.useSecureVerifyUrl|**reCAPTCHA v1 only:** Whether to use SSL to invoke the reCAPTCHA web service API. Set to true if you want to secure communication when verifying captchas|false
 
 
 (see [application.conf](https://github.com/chrisnappin/play-recaptcha-example/blob/master/conf/application.conf) for a complete example)
