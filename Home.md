@@ -2,9 +2,9 @@ This is a [Play Framework](http://www.playframework.com) module, for Scala and P
 
 ## Latest Release
 
-| Module Revision | Play Version | Scala Versions |
-|:---------------:|:------------:|:--------------:|
-|1.0              |2.3.0+        |2.10, 2.11      |
+| Module Revision | Play Version | Scala Versions | ScalaDoc | 
+|:---------------:|:------------:|:--------------:|:--------:|
+|1.0              |2.3.0+        |2.10, 2.11      |[ScalaDoc](http://www.javadoc.io/doc/com.nappin/play-recaptcha_2.11/1.0)|
 
 ### Changelog
 Release 1.0
