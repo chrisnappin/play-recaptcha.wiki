@@ -8,10 +8,10 @@ Before you can use the play-recaptcha module, you need to have registered with
 The play-recaptcha module is distributed via Maven Central, so you can add the module as a build dependency in SBT. In your top-level *build.sbt* file, add the following:
 
     libraryDependencies ++= Seq(
-      "com.nappin" %% "play-recaptcha" % "1.0" 
+      "com.nappin" %% "play-recaptcha" % "1.5" 
     )
 
-The useful `%%` syntax means SBT will select the appropriate binary for your Scala version, and `1.0` is the
+The useful `%%` syntax means SBT will select the appropriate binary for your Scala version, and `1.5` is the
 play-recaptcha module version number being used - since SBT uses ivy the version number can be alternatively be an expression such as `1.+` (meaning any version 1.x release). 
 
 (see [build.sbt](https://github.com/chrisnappin/play-recaptcha-example/blob/master/build.sbt) for a complete example)
@@ -70,7 +70,7 @@ The [play-recaptcha example application](https://github.com/chrisnappin/play-rec
 ##View Template
 In your view template, you need to include a `recaptcha.recaptchaField` view helper tag within a `form` tag. This will render all of the JavaScript and HTML required for reCAPTCHA, plus by default the `noscript` option for browsers with JavaScript turned off (typically rare these days). Here is a very simple example:
 
-    @(myForm: Form[MyModelObject])
+    @(myForm: Form[MyModelObject])(implicit request: Request[AnyContent], messages: Messages)
     
     ..html header..
     
@@ -91,7 +91,7 @@ The complete list of `recaptcha.recaptchaField` parameters is as follows (I reco
   * ``isRequired: Boolean`` - whether to show the Play ``constraint.required`` message, default is ``false`` (note that the recaptcha field is always processed as if having a **required** form validation constraint)
 * Implicit parameters:
   * ``request: Request[AnyContent]`` - the current web request
-  * ``lang: Lang`` - the user's preferred language (from the request)
+  * ``messages: Messages`` - the current i18n messages to use
 
 (see [form.scala.html](https://github.com/chrisnappin/play-recaptcha-example/blob/master/app/views/form.scala.html) for a complete example)
 
@@ -122,11 +122,15 @@ recaptcha.privacyAndTerms|Shown by reCAPTCHA version 1 widget|Privacy & Terms
 
 
 ##Controller
-Within your controller, you simply instantiate a verifier:
+Within your controller, you simply inject a verifier. An example using the built-in Guice DI would be:
 
+    import javax.inject.Inject
     import com.nappin.play.recaptcha.RecaptchaVerifier
     
-    val verifier = new RecaptchaVerifier()
+    class ExampleForm @Inject() (val messagesApi: MessagesApi, val verifier: RecaptchaVerifier)
+        extends Controller with I18nSupport {
+
+Note that the play-recaptcha module performs a sanity check of the configuration upon construction of ``RecaptchaVerifier``. If it finds a fatal error it will write details of the issues to the error log, throw an unchecked ``RecaptchaConfigurationException`` and the DI injection will fail. These are errors you should only get whilst developing your module.
 
 Since the play-recaptcha module uses futures, we also need to have an execution context in scope, e.g.:
 
@@ -153,7 +157,7 @@ The ``bindFromRequestAndVerify`` method does the following:
 
 Note that reCAPTCHA isn't invoked if your own form validation fails, or the user doesn't enter a captcha response (so nothing to verify).
 
-This method can also throw ``IllegalStateException`` if it encounters odd situations like the play-recaptcha module isn't enabled (e.g. because of missing mandatory configuration), or no captcha field present on the form that POST-ed the response. You shouldn't need to explicitly catch this exception, as these are fatal errors you should only get if you've made a development error (you test your application thoroughly, right?).
+This method can also throw ``IllegalStateException`` if it encounters odd situations like no captcha field present on the form that POST-ed the response. You shouldn't need to explicitly catch this exception, as these are fatal errors you should only get if you've made a development error (you test your application thoroughly, right?).
 
 The ``map`` and ``fold`` methods are a great way of handling the ``Future`` and ``Form`` errors, so here is a simple example:
 
@@ -178,7 +182,7 @@ The ``map`` and ``fold`` methods are a great way of handling the ``Future`` and 
 
 
 ##Troubleshooting
-The play-recaptcha module checks the application configuration upon startup, and if it finds some fatal problems it will refuse to startup. If this happens you should see a message like the following in your application logs:
+As mentioned above, the play-recaptcha module checks the application configuration upon startup, and if it finds some fatal problems it will refuse to startup. If this happens you should see a message like the following in your application logs:
 
     15:26:24.501 ERROR com.nappin.play.recaptcha.RecaptchaPlugin recaptcha.privateKey not found in application configuration
     15:26:24.508 ERROR com.nappin.play.recaptcha.RecaptchaPlugin Mandatory configuration missing, so recaptcha module will be disabled. Please check the module documentation and add the missing items to your application.conf file.
@@ -187,6 +191,6 @@ The play-recaptcha module uses the Play logging mechanism to log any errors it e
 * **info** - Logs details of captcha challenges and responses, as a brief summary for each call
 * **debug** - Logs lots of details of what it is doing
 
-An example logback configuration setting to add to your *logger.xml* file would be as follows:
+An example logback configuration setting to add to your *logback.xml* file would be as follows:
 
     <logger name="com.nappin.play.recaptcha" level="debug"/>
