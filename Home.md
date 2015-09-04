@@ -35,11 +35,15 @@ Please see these examples:
 
 ![reCAPTCHA version 1 example](https://raw.githubusercontent.com/chrisnappin/play-recaptcha/master/recaptcha-example-v1.png)
 
-reCAPTCHA version 1 [example Play 2.4 application](http://www.github.com/chrisnappin/play-recaptcha-example) [example Play 2.3 application](https://github.com/chrisnappin/play-recaptcha-example/tree/play-2.3-branch)
+reCAPTCHA version 1 
+* [example Play 2.4 application](http://www.github.com/chrisnappin/play-recaptcha-example) 
+* [example Play 2.3 application](https://github.com/chrisnappin/play-recaptcha-example/tree/play-2.3-branch)
 
 ![reCAPTCHA version 2 example](https://raw.githubusercontent.com/chrisnappin/play-recaptcha/master/recaptcha-example-v2.png)
 
-reCAPTCHA version 2 [example Play 2.4 application](http://www.github.com/chrisnappin/play-recaptcha-v2-example) [example Play 2.3 application](https://github.com/chrisnappin/play-recaptcha-v2-example/tree/play-2.3-branch)
+reCAPTCHA version 2 
+* [example Play 2.4 application](http://www.github.com/chrisnappin/play-recaptcha-v2-example) 
+* [example Play 2.3 application](https://github.com/chrisnappin/play-recaptcha-v2-example/tree/play-2.3-branch)
 
 for ready-to-use internationalised Scala Play 2.x web applications using this module. You can download this code and run it in Play, or you can follow the instructions below to add this module to an existing web application.
 
