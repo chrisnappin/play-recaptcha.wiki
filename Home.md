@@ -10,9 +10,10 @@ This is a [Play Framework](http://www.playframework.com) module, for Scala and P
 ### Changelog
 Release 1.5
 * Added support for Play 2.4.x (converted from a Plugin to a DI Module)
+
 _Why the version number jump?_ Well, the way the module is used (injected via DI) has changed, and the APIs have been updated to use Play 2.4 i18n, so this release is only compatible with Play 2.4 and above. However, the functionality and the rest of the APIs have not changed at all. 
 
-If you are using Play 2.4, use this release. If you are using Play 2.3, use release 1.0, it has been branched and will be maintained, and the functionality is identical.  
+_If you are using Play 2.4, use this release. If you are using Play 2.3, use release 1.0, it has been branched and will be maintained, and the functionality is identical._  
 
 Release 1.0
 * Added support for reCAPTCHA version 2 (aka no-captcha reCAPTCHA)
@@ -27,18 +28,18 @@ Release 0.8
 ##Module Dependency
 The play-recaptcha module is distributed using Maven Central so it can be easily added as a library dependency in your Play Application's SBT build scripts, as follows:
 
-    "com.nappin" %% "play-recaptcha" % "1.0"
+    "com.nappin" %% "play-recaptcha" % "1.5"
 
 ##How to use
 Please see these examples:
 
 ![reCAPTCHA version 1 example](https://raw.githubusercontent.com/chrisnappin/play-recaptcha/master/recaptcha-example-v1.png)
 
-[reCAPTCHA version 1 example application](http://www.github.com/chrisnappin/play-recaptcha-example)
+reCAPTCHA version 1 [example Play 2.4 application](http://www.github.com/chrisnappin/play-recaptcha-example) [example Play 2.3 application](https://github.com/chrisnappin/play-recaptcha-example/tree/play-2.3-branch)
 
 ![reCAPTCHA version 2 example](https://raw.githubusercontent.com/chrisnappin/play-recaptcha/master/recaptcha-example-v2.png)
 
-[reCAPTCHA version 2 example application](http://www.github.com/chrisnappin/play-recaptcha-v2-example) 
+reCAPTCHA version 2 [example Play 2.4 application](http://www.github.com/chrisnappin/play-recaptcha-v2-example) [example Play 2.3 application](https://github.com/chrisnappin/play-recaptcha-v2-example/tree/play-2.3-branch)
 
 for ready-to-use internationalised Scala Play 2.x web applications using this module. You can download this code and run it in Play, or you can follow the instructions below to add this module to an existing web application.
 
