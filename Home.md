@@ -11,7 +11,7 @@ This is a [Play Framework](http://www.playframework.com) module, for Scala and P
 Release 1.5
 * Added support for Play 2.4.x (converted from a Plugin to a DI Module)
 
-_Why the version number jump?_ Well, the way the module is used (injected via DI) has changed, and the APIs have been updated to use Play 2.4 i18n, so this release is only compatible with Play 2.4 and above. However, the functionality and the rest of the APIs have not changed at all. 
+_Why the version number jump?_ Well, the way the module is used (injected via DI) has changed, and the APIs have been updated to use Play 2.4 i18n, so this release is only compatible with Play 2.4. However, the functionality and the rest of the APIs have not changed at all. 
 
 _If you are using Play 2.4, use this release. If you are using Play 2.3, use release 1.0, it has been branched and will be maintained, and the functionality is identical._  
 
