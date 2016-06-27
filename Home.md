@@ -4,10 +4,15 @@ This is a [Play Framework](http://www.playframework.com) module, for Scala and P
 
 | Module Revision | Play Version | Scala Versions | ScalaDoc | 
 |:---------------:|:------------:|:--------------:|:--------:|
+|2.0              |2.5.x         |2.11            |          |
 |1.5              |2.4.x         |2.10, 2.11      |[ScalaDoc](http://www.javadoc.io/doc/com.nappin/play-recaptcha_2.11/1.5)|
 |1.0              |2.3.x         |2.10, 2.11      |[ScalaDoc](http://www.javadoc.io/doc/com.nappin/play-recaptcha_2.11/1.0)|
 
 ### Changelog
+Release 2.0
+* Added support for Play 2.5.x
+_Another version jump_ because the API has changed to accommodate no longer having any static state. As before, the functionality and the rest of the APIs have not changed at all.
+
 Release 1.5
 * Added support for Play 2.4.x (converted from a Plugin to a DI Module)
 
