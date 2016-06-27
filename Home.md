@@ -12,7 +12,7 @@ This is a [Play Framework](http://www.playframework.com) module, for Scala and P
 Release 2.0
 * Added support for Play 2.5.x
 
-_Another version jump_ because the API has changed to accommodate no longer having any static state. As before, the functionality and the rest of the APIs have not changed at all.
+_Another version jump_ because the API has changed to accommodate Play no longer having any static configuration. As before, the functionality and the rest of the APIs have not changed at all.
 
 Release 1.5
 * Added support for Play 2.4.x (converted from a Plugin to a DI Module)
