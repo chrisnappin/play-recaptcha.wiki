@@ -36,7 +36,7 @@ Release 0.8
 ##Module Dependency
 The play-recaptcha module is distributed using Maven Central so it can be easily added as a library dependency in your Play Application's SBT build scripts, as follows:
 
-    "com.nappin" %% "play-recaptcha" % "1.5"
+    "com.nappin" %% "play-recaptcha" % "2.0"
 
 ##How to use
 Please see these examples:
@@ -50,13 +50,18 @@ reCAPTCHA version 1
 ![reCAPTCHA version 2 example](https://raw.githubusercontent.com/chrisnappin/play-recaptcha/master/recaptcha-example-v2.png)
 
 reCAPTCHA version 2 
-* [example Play 2.5 application](http://www.github.com/chrisnappin/play-recaptcha-v2-example) 
-* [example Play 2.3 application](https://github.com/chrisnappin/play-recaptcha-v2-example/tree/play-2.3-branch)
+* [example Play 2.5 application](https://github.com/chrisnappin/play-recaptcha-v2-example/tree/release-2.0) 
+* [example Play 2.4 application](https://github.com/chrisnappin/play-recaptcha-v2-example/tree/release-1.5)
+* [example Play 2.3 application](https://github.com/chrisnappin/play-recaptcha-v2-example/tree/release-1.0)
 
 for ready-to-use internationalised Scala Play 2.x web applications using this module. You can download this code and run it in Play, or you can follow the instructions below to add this module to an existing web application.
 
 The play-recaptcha module comes with two APIs:
-* [High Level API for Play 2.4+](High-Level-API-(Play-2.4-and-above)) or [High Level API for Play 2.3](High-Level-API-(Play-2.3)) - that integrates with Play's Form APIs
-* [Low Level API for Play 2.4+](Low-Level-API-(Play-2.4-and-above)) or [Low Level API for Play 2.3](Low-Level-API-(Play-2.3)) - that has no such dependency
+* High Level API - that integrates with Play's Form APIs
+    * [Play 2.4](High-Level-API-(Play-2.4-and-above))
+    * [Play 2.3](High-Level-API-(Play-2.3))
+* Low Level API - that has no such dependency
+    * [Play 2.4](Low-Level-API-(Play-2.4-and-above))
+    * [Play 2.3](Low-Level-API-(Play-2.3)) 
 
 Unless you are using a non-standard approach in your Play 2 Scala applications, the High Level API is the one to use - it is much simpler and requires much less code.
