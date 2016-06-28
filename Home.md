@@ -44,8 +44,9 @@ Please see these examples:
 ![reCAPTCHA version 1 example](https://raw.githubusercontent.com/chrisnappin/play-recaptcha/master/recaptcha-example-v1.png)
 
 reCAPTCHA version 1 
-* [example Play 2.4 application](http://www.github.com/chrisnappin/play-recaptcha-example) 
-* [example Play 2.3 application](https://github.com/chrisnappin/play-recaptcha-example/tree/play-2.3-branch)
+* [example Play 2.5 application](https://github.com/chrisnappin/play-recaptcha-example/tree/release-2.0) 
+* [example Play 2.4 application](https://github.com/chrisnappin/play-recaptcha-example/tree/release-1.5) 
+* [example Play 2.3 application](https://github.com/chrisnappin/play-recaptcha-example/tree/release-1.0)
 
 ![reCAPTCHA version 2 example](https://raw.githubusercontent.com/chrisnappin/play-recaptcha/master/recaptcha-example-v2.png)
 
