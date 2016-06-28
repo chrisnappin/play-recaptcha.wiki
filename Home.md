@@ -9,28 +9,27 @@ This is a [Play Framework](http://www.playframework.com) module, for Scala and P
 |1.0              |2.3.x         |2.10, 2.11      |[ScalaDoc](http://www.javadoc.io/doc/com.nappin/play-recaptcha_2.11/1.0)|
 
 ### Changelog
-Release 2.0
+
+#### Release 2.0
 * Added support for Play 2.5.x
 
 _Another version jump_ because the API has changed to accommodate Play no longer having any static configuration. As before, the functionality and the rest of the APIs have not changed at all.
 
 Many thanks to @gmalouf and @akitaylor for the pull requests!
 
-Release 1.5
+#### Release 1.5
 * Added support for Play 2.4.x (converted from a Plugin to a DI Module)
 
-_Why the version number jump?_ Well, the way the module is used (injected via DI) has changed, and the APIs have been updated to use Play 2.4 i18n, so this release is only compatible with Play 2.4. However, the functionality and the rest of the APIs have not changed at all. 
+_Why the version number jump?_ Well, the way the module is used (injected via DI) has changed, and the APIs have been updated to use Play 2.4 i18n, so this release is only compatible with Play 2.4. However, the functionality and the rest of the APIs have not changed at all.  
 
-_If you are using Play 2.4, use this release. If you are using Play 2.3, use release 1.0, it has been branched and will be maintained, and the functionality is identical._  
-
-Release 1.0
+#### Release 1.0
 * Added support for reCAPTCHA version 2 (aka no-captcha reCAPTCHA)
 
-Release 0.9 
+#### Release 0.9 
 * Added full support for internationalisation (Play i18n and reCAPTCHA language and custom strings)
 * Added security settings (invoke service and widget using HTTP or HTTPS)
 
-Release 0.8
+#### Release 0.8
 * Initial release
 
 ##Module Dependency
