@@ -4,7 +4,7 @@ This is a [Play Framework](http://www.playframework.com) module, for Scala and P
 
 | Module Revision | Play Version | Scala Versions | ScalaDoc | 
 |:---------------:|:------------:|:--------------:|:--------:|
-|2.0              |2.5.x         |2.11            |          |
+|2.0              |2.5.x         |2.11            |[ScalaDoc](http://www.javadoc.io/doc/com.nappin/play-recaptcha_2.11/2.0)|
 |1.5              |2.4.x         |2.10, 2.11      |[ScalaDoc](http://www.javadoc.io/doc/com.nappin/play-recaptcha_2.11/1.5)|
 |1.0              |2.3.x         |2.10, 2.11      |[ScalaDoc](http://www.javadoc.io/doc/com.nappin/play-recaptcha_2.11/1.0)|
 
@@ -13,6 +13,8 @@ Release 2.0
 * Added support for Play 2.5.x
 
 _Another version jump_ because the API has changed to accommodate Play no longer having any static configuration. As before, the functionality and the rest of the APIs have not changed at all.
+
+Many thanks to @gmalouf and @akitaylor for the pull requests!
 
 Release 1.5
 * Added support for Play 2.4.x (converted from a Plugin to a DI Module)
@@ -48,7 +50,7 @@ reCAPTCHA version 1
 ![reCAPTCHA version 2 example](https://raw.githubusercontent.com/chrisnappin/play-recaptcha/master/recaptcha-example-v2.png)
 
 reCAPTCHA version 2 
-* [example Play 2.4 application](http://www.github.com/chrisnappin/play-recaptcha-v2-example) 
+* [example Play 2.5 application](http://www.github.com/chrisnappin/play-recaptcha-v2-example) 
 * [example Play 2.3 application](https://github.com/chrisnappin/play-recaptcha-v2-example/tree/play-2.3-branch)
 
 for ready-to-use internationalised Scala Play 2.x web applications using this module. You can download this code and run it in Play, or you can follow the instructions below to add this module to an existing web application.
