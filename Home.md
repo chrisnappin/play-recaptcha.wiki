@@ -58,10 +58,12 @@ for ready-to-use internationalised Scala Play 2.x web applications using this mo
 
 The play-recaptcha module comes with two APIs:
 * High Level API - that integrates with Play's Form APIs
-    * [Play 2.4](High-Level-API-(Play-2.4-and-above))
+    * [Play 2.5](High-Level-API-(Play-2.5))
+    * [Play 2.4](High-Level-API-(Play-2.4))
     * [Play 2.3](High-Level-API-(Play-2.3))
 * Low Level API - that has no such dependency
-    * [Play 2.4](Low-Level-API-(Play-2.4-and-above))
+    * [Play 2.5](Low-Level-API-(Play-2.5))
+    * [Play 2.4](Low-Level-API-(Play-2.4))
     * [Play 2.3](Low-Level-API-(Play-2.3)) 
 
 Unless you are using a non-standard approach in your Play 2 Scala applications, the High Level API is the one to use - it is much simpler and requires much less code.
