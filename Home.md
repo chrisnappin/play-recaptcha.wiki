@@ -4,7 +4,7 @@ This is a [Play Framework](http://www.playframework.com) module, for Scala and P
 
 | Module Revision | reCAPTCHA Versions | Play Version | Scala Versions | Documentation | 
 |:---------------:|:------------------:|:------------:|:--------------:|:-------------:|
-|[2.3](https://github.com/chrisnappin/play-recaptcha/tree/release-2.3) (12/07/17) |v2, Invisible       |2.6.x         |2.11,2.12        |[Docs](https://github.com/chrisnappin/play-recaptcha/tree/release-2.3/docs/index.md), [APIs](http://www.javadoc.io/doc/com.nappin/play-recaptcha_2.12/2.3)|
+|[2.3](https://github.com/chrisnappin/play-recaptcha/tree/release-2.3) (12/07/17) |v2, Invisible       |2.6.x         |2.11, 2.12       |[Docs](https://github.com/chrisnappin/play-recaptcha/tree/release-2.3/docs/index.md), [APIs](http://www.javadoc.io/doc/com.nappin/play-recaptcha_2.12/2.3)|
 |[2.2](https://github.com/chrisnappin/play-recaptcha/tree/release-2.2) (27/06/17) |v2, Invisible       |2.5.x         |2.11            |[Docs](https://github.com/chrisnappin/play-recaptcha/tree/release-2.2/docs/index.md), [APIs](http://www.javadoc.io/doc/com.nappin/play-recaptcha_2.11/2.2)|
 |[2.1](https://github.com/chrisnappin/play-recaptcha/tree/release-2.1) (17/10/16) |v2                  |2.5.x         |2.11            |[Docs](https://github.com/chrisnappin/play-recaptcha/tree/release-2.1/docs/index.md), [APIs](http://www.javadoc.io/doc/com.nappin/play-recaptcha_2.11/2.1)|
 |[2.0](https://github.com/chrisnappin/play-recaptcha/tree/release-2.0) (27/06/16) |v1, v2              |2.5.x         |2.11            |[Docs](https://github.com/chrisnappin/play-recaptcha/tree/release-2.0-with-docs/docs/index.md), [APIs](http://www.javadoc.io/doc/com.nappin/play-recaptcha_2.11/2.0)|
